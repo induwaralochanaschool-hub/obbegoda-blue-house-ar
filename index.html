@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>මේඝ නිවාසය AR</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Sinhala font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+  <!-- A-Frame 3D engine -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <!-- AR.js GPS tracking -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar-nft.js"></script>
+</head>
+<body>
+
+  <!-- SCREEN 1: Landing — first thing user sees -->
+  <div id="landing" class="screen">
+    <div class="landing-inner">
+      <div class="blue-glow">🔵</div>
+      <p class="eyebrow">Mo/Obbegoda Secondary School</p>
+      <h1 class="main-title">මේඝ නිවාසය</h1>
+      <p class="sub-title">Blue House AR Experience</p>
+      <p class="desc">
+        ක්‍රීඩා උළෙල නිමිත්තෙන් අපගේ නිවාසය
+
+        සංවර්ධිත යථාර්ථය තුළ අත්විඳින්න.
+      </p>
+      <p class="field-note">Sports field · North side</p>
+      <button class="btn-primary" onclick="startExperience()">
+        අත්දැකීම ආරම්භ කරන්න
+      </button>
+      <button class="btn-ghost" onclick="openMaps()">
+        Directions to field
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Gate — user is not at the field -->
+  <div id="gate" class="screen" style="display:none">
+    <div class="gate-inner">
+      <div class="gate-icon">📍</div>
+      <h2 class="gate-title">ඔබ තවම ක්‍රීඩාංගණයේ නැත</h2>
+      <p class="gate-desc">This experience only works at</p>
+      <p class="gate-place">Mo/Obbegoda Secondary School
+Sports Field</p>
+      <p id="dist-text" class="dist-text"></p>
+      <button class="btn-primary" onclick="openMaps()">Navigate to field</button>
+      <button class="btn-ghost" onclick="showScreen('landing')">Back</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Loader — GPS checking + models loading -->
+  <div id="loader" class="screen" style="display:none">
+    <div class="loader-inner">
+      <div class="spinner"></div>
+      <p class="loader-title">මේඝ නිවාසය AR</p>
+      <p id="load-msg">ස්ථානය පරීක්ෂා කරමින්...</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: AR Scene — camera + 3D models -->
+  <a-scene
+    id="ar-scene"
+    style="display:none"
+    vr-mode-ui="enabled:false"
+    loading-screen="enabled:false"
+    arjs="sourceType:webcam;debugUIEnabled:false;trackingMethod:best"
+    embedded>
+
+    <!-- Load all 4 models into memory -->
+    <a-assets timeout="30000">
+      <a-asset-item id="mascot"   src="models/mascot-opt.glb"></a-asset-item>
+      <a-asset-item id="athletes" src="models/athletes-opt.glb"></a-asset-item>
+      <a-asset-item id="trophy"   src="models/trophy-opt.glb"></a-asset-item>
+      <a-asset-item id="flag"     src="models/flag-opt.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- MASCOT: front centre -->
+    <a-entity id="mascot-e"
+      gps-new-entity-place="latitude:6.926249;longitude:81.350763"
+      gltf-model="#mascot"
+      scale="2.5 2.5 2.5"
+      rotation="0 180 0"
+      animation-mixer="loop:repeat">
+    </a-entity>
+
+    <!-- ATHLETES: 2 metres west of mascot -->
+    <a-entity id="athletes-e"
+      gps-new-entity-place="latitude:6.926249;longitude:81.350745"
+      gltf-model="#athletes"
+      scale="2 2 2"
+      rotation="0 160 0"
+      animation-mixer="loop:repeat">
+    </a-entity>
+
+    <!-- TROPHY: 2 metres east of mascot -->
+    <a-entity id="trophy-e"
+      gps-new-entity-place="latitude:6.926249;longitude:81.350781"
+      gltf-model="#trophy"
+      scale="2 2 2"
+      rotation="0 200 0"
+      animation-mixer="loop:repeat">
+    </a-entity>
+
+    <!-- FLAG: 3 metres north behind scene -->
+    <a-entity id="flag-e"
+      gps-new-entity-place="latitude:6.926276;longitude:81.350763"
+      gltf-model="#flag"
+      scale="3 3 3"
+      rotation="0 180 0"
+      animation-mixer="loop:repeat">
+    </a-entity>
+
+    <!-- Blue House text label floating above scene -->
+    <a-entity
+      gps-new-entity-place="latitude:6.926249;longitude:81.350763"
+      text="value: මේඝ නිවාසය; color: #90CAF9; width: 12; align: center"
+      position="0 4 0"
+      scale="8 8 8">
+    </a-entity>
+
+    <!-- Blue ambient light -->
+    <a-light type="ambient"     color="#A0C8FF" intensity="0.9"></a-light>
+    <a-light type="directional" color="#FFFFFF" intensity="1.4" position="1 3 2"></a-light>
+    <a-camera gps-new-camera rotation-reader></a-camera>
+  </a-scene>
+
+  <!-- HUD: floats over camera -->
+  <div id="hud" style="display:none">
+    <div id="hud-pill">කැමරාව ක්‍රීඩාංගණය දෙසට යොමු කරන්න</div>
+    <button id="share-btn" onclick="shareExperience()" style="display:none">
+      Share 🔵
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

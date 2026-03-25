@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap');
+
+:root {
+  --blue:       #1565C0;
+  --blue-light: #90CAF9;
+  --blue-dark:  #0A1929;
+  --gold:       #FFD54F;
+  --white:      #F0F6FF;
+  --muted:      #5B7FA6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--blue-dark);
+  font-family: 'Noto Sans Sinhala', 'Rajdhani', system-ui, sans-serif;
+  color: var(--white);
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* All full-screen overlays */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 100;
+  padding: 32px 24px;
+  text-align: center;
+  animation: fadeUp 0.4s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Landing screen */
+#landing { background: var(--blue-dark); }
+.landing-inner { max-width: 320px; width: 100%; }
+.blue-glow {
+  font-size: 52px; margin-bottom: 16px;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+.eyebrow {
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 8px;
+}
+.main-title {
+  font-family: 'Noto Sans Sinhala', serif;
+  font-size: 32px; font-weight: 700;
+  color: var(--blue-light);
+  line-height: 1.2; margin-bottom: 4px;
+}
+.sub-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.desc {
+  font-size: 12px; color: var(--muted);
+  line-height: 1.7; margin-bottom: 6px;
+}
+.field-note {
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--blue); margin-bottom: 28px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--blue); color: var(--white);
+  border: 2px solid var(--blue-light);
+  border-radius: 12px; padding: 14px 36px;
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; width: 100%; max-width: 280px;
+  transition: background 0.2s;
+  margin-bottom: 10px;
+}
+.btn-primary:hover { background: #1976D2; }
+.btn-ghost {
+  background: transparent; color: var(--muted);
+  border: 0.5px solid var(--muted);
+  border-radius: 12px; padding: 12px 36px;
+  font-size: 12px; cursor: pointer;
+  width: 100%; max-width: 280px;
+}
+
+/* Gate screen */
+#gate { background: var(--blue-dark); }
+.gate-inner { max-width: 300px; width: 100%; }
+.gate-icon { font-size: 40px; margin-bottom: 14px; opacity: 0.5; }
+.gate-title {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  font-size: 16px; color: var(--blue-light);
+  margin-bottom: 8px;
+}
+.gate-desc { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.gate-place {
+  font-size: 15px; font-weight: 700;
+  color: var(--blue-light); margin-bottom: 8px;
+  line-height: 1.5;
+}
+.dist-text {
+  font-size: 11px; color: var(--gold);
+  margin-bottom: 24px;
+}
+
+/* Loader screen */
+#loader { background: var(--blue-dark); }
+.loader-inner { text-align: center; }
+.spinner {
+  width: 44px; height: 44px;
+  border: 2px solid #1565C0;
+  border-top-color: var(--blue-light);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-title {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  font-size: 16px; color: var(--blue-light);
+  margin-bottom: 6px;
+}
+#load-msg { font-size: 12px; color: var(--muted); }
+
+/* AR scene */
+#ar-scene { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* HUD overlay */
+#hud {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  padding: 0 20px 40px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  z-index: 50; pointer-events: none;
+}
+#hud-pill {
+  background: rgba(10,25,41,0.75);
+  backdrop-filter: blur(10px);
+  border: 0.5px solid var(--blue);
+  border-radius: 24px; padding: 9px 22px;
+  font-size: 12px; color: var(--white);
+  font-family: 'Noto Sans Sinhala', sans-serif;
+}
+#share-btn {
+  background: var(--gold); color: var(--blue-dark);
+  border: none; border-radius: 28px;
+  padding: 11px 28px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; pointer-events: all;
+  letter-spacing: 0.06em;
+}
